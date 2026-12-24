@@ -9,6 +9,9 @@ metadata:
 
 # Extension Backend
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Server-side code an extension talks to: verifies who the user is, holds secrets, records entitlements, and receives provider webhooks. Extension-side calls go through the service worker.
 
 ## Decide whether a backend is needed

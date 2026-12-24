@@ -14,7 +14,7 @@ Chrome & browser extensions with AI coding agents.
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-f97316.svg?style=flat-square)](https://developer.chrome.com/docs/extensions/develop/migrate)
 [![Skills](https://img.shields.io/badge/Skills-12-3b82f6.svg?style=flat-square)](#-skills-overview)
-[![Powered by](https://img.shields.io/badge/Powered%20by-Extension%20Booster-7c3aed.svg?style=flat-square)](https://extensionbooster.net/)
+[![Sponsored by](https://img.shields.io/badge/Sponsored%20by-Extension%20Booster-7c3aed.svg?style=flat-square)](https://extensionbooster.net/)
 
 **[Get Started](#-installation)** · **[Skills](#-skills-overview)** · **[Quick Start](#-quick-start)** · **[Documentation](#-skill-details)** · **[Contributing](CONTRIBUTING.md)**
 
@@ -22,30 +22,17 @@ Chrome & browser extensions with AI coding agents.
 
 ---
 
-## 💎 Diamond Sponsor
+## Diamond Sponsor
 
-<table align="center">
-  <tr>
-    <td align="center" width="720">
-      <br/>
-      <a href="https://extensionbooster.net/">
-        <img src="https://extensionbooster.net/logo.webp" alt="Extension Booster" width="160" />
-      </a>
-      <br/><br/>
-      <h2>Extension Booster</h2>
-      <p><strong>Build, optimize, and grow Chrome extensions — faster.</strong></p>
-      <p>
-        The all-in-one platform for Chrome extension developers.<br/>
-        Analytics, A/B testing, user feedback, growth tooling, and revenue optimization — all in one place.
-      </p>
-      <br/>
-      <a href="https://extensionbooster.net/">
-        <img src="https://img.shields.io/badge/Visit-extensionbooster.net-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit Extension Booster" />
-      </a>
-      <br/><br/>
-    </td>
-  </tr>
-</table>
+<a href="https://extensionbooster.net/">
+  <img src="https://extensionbooster.net/logo.webp" alt="Extension Booster" width="160" />
+</a>
+
+**Extension Booster** — Build, optimize, and grow Chrome extensions faster.
+
+The all-in-one platform for Chrome extension developers. Provides analytics, A/B testing, user feedback, growth tooling, and revenue optimization in a single platform.
+
+[![Visit Extension Booster](https://img.shields.io/badge/Visit-extensionbooster.net-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white)](https://extensionbooster.net/)
 
 > Interested in becoming a sponsor? [Reach out via Extension Booster](https://extensionbooster.net/).
 
@@ -70,7 +57,7 @@ The [Skills CLI](https://github.com/vercel-labs/skills) knows the install path f
 
 ## ✨ Why These Skills?
 
-Built by [Extension Booster](https://extensionbooster.net/), these skills address the real pain points of Chrome extension development: scattered documentation, confusing permission warnings, multi-context debugging, and opaque Chrome Web Store reviews.
+Sponsored by [Extension Booster](https://extensionbooster.net/), these skills address the real pain points of Chrome extension development: scattered documentation, confusing permission warnings, multi-context debugging, and opaque Chrome Web Store reviews.
 
 They turn your AI coding agent into an extension development expert that can:
 
@@ -82,6 +69,13 @@ They turn your AI coding agent into an extension development expert that can:
 - 🎨 **Create** icons and store listing assets
 - 🚀 **Publish** to the Chrome Web Store, manually or from CI
 - 🔄 **Migrate** Manifest V2 extensions to V3
+
+---
+
+## Upgrade to Premium
+
+Get the Premium version of this AI Kit with advanced templates, priority support, and exclusive skills at:
+**[https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)**
 
 ---
 
@@ -317,7 +311,7 @@ node scripts/validate-skills.mjs --json   # machine-readable
 
 <div align="center">
 
-### Powered by Extension Booster
+### Sponsored by Extension Booster
 
 <a href="https://extensionbooster.net/">
   <img src="https://extensionbooster.net/logo.webp" alt="Extension Booster" width="80" />
@@ -325,6 +319,6 @@ node scripts/validate-skills.mjs --json   # machine-readable
 
 **[extensionbooster.net](https://extensionbooster.net/)** — Supercharge your extension development workflow.
 
-<sub>Made with ❤️ for the Chrome extension developer community.</sub>
+<sub>Made with care for the Chrome extension developer community.</sub>
 
 </div>

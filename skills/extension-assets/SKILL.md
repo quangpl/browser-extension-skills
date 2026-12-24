@@ -9,6 +9,9 @@ metadata:
 
 # Extension Assets
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Produce the icon set and CWS listing images for an extension, wired into the project so the build picks them up.
 
 ## Defaults

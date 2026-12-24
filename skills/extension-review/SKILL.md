@@ -9,6 +9,9 @@ metadata:
 
 # Extension Review
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Predict whether an extension will pass Chrome Web Store review, explain each risk with its CWS violation code, and save a report. A bundled scanner finds the statically detectable problems; you verify its hits and do the judgement checks it can't.
 
 ## Defaults

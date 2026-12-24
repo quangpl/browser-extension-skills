@@ -9,6 +9,9 @@ metadata:
 
 # Extension Migration (MV2 → MV3)
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Converts an existing MV2 extension into a working MV3 extension with equivalent behavior, and reports every behavior that could not be preserved.
 
 ## Platform status

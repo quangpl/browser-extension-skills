@@ -9,6 +9,9 @@ metadata:
 
 # Extension UI
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Build and polish the visible surfaces of a browser extension so they look deliberate, fit the browser's hard size limits, and stay usable in light/dark mode and by keyboard.
 
 ## Stack default

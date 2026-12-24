@@ -9,6 +9,9 @@ metadata:
 
 # Extension Manifest & Permissions
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Produce a valid MV3 manifest whose permissions match what the code actually uses, with the fewest install warnings that still support every feature.
 
 ## Where to edit

@@ -9,6 +9,9 @@ metadata:
 
 # Extension Testing
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Add the smallest set of tests that proves the changed behavior, using the runner the repo already has.
 
 ## Defaults

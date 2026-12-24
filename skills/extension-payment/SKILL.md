@@ -9,6 +9,9 @@ metadata:
 
 # Extension Payment
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Add paid tiers to an extension: provider choice, checkout from the extension UI, server-verified entitlements, and feature gating. Build everything in test mode; going live is the user's call.
 
 ## Choose the setup (infer, don't interview)

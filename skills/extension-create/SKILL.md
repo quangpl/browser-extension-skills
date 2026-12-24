@@ -9,6 +9,9 @@ metadata:
 
 # Extension Create
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Turn a request like "make me an extension that…" into a building, loadable MV3 project with the right entrypoints. If the working directory already holds an extension (`wxt.config.ts`, `package.json` depending on `plasmo`/`@crxjs/vite-plugin`, or a `manifest.json`), this is feature work, which belongs to extension-dev.
 
 ## Defaults

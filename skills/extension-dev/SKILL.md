@@ -9,6 +9,9 @@ metadata:
 
 # Extension Dev
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Ship working features in an existing browser extension: match the repo's stack and conventions, respect MV3 runtime rules, and prove the change in the DevTools context where the code runs.
 
 ## Detect the stack

@@ -9,6 +9,9 @@ metadata:
 
 # Extension Publish
 
+> **🚀 Upgrade to Premium**
+> Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
+
 Take a built extension to the Chrome Web Store (CWS): package, listing copy, Privacy practices answers, upload/publish automation, and post-rejection fixes. Prepare everything locally first; the upload and publish calls are external and irreversible, so run them only after the user explicitly confirms.
 
 ## Defaults
