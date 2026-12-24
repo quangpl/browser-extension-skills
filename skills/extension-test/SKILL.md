@@ -1,6 +1,6 @@
 ---
 name: extension-test
-description: "Sets up and writes unit, integration, and E2E tests for Chrome MV3 extensions: Vitest with a fake chrome API, Playwright loading the built extension. Use when adding or fixing tests, mocking chrome.* APIs, testing popup, content scripts, or messaging, or running extension tests in CI. Not for implementing features (use extension-dev)."
+description: "Sets up and writes tests for MV3 extensions (Vitest, Playwright, chrome API mocks). Use when adding or fixing extension tests or running them in CI."
 license: MIT
 metadata:
   author: quangpl
@@ -18,50 +18,33 @@ Add the smallest set of tests that proves the changed behavior, using the runner
 
 | Layer | Default | Escape hatch |
 |---|---|---|
-| Unit / integration | Vitest + in-memory extension APIs: WXT projects use `WxtVitest()`; others use `@webext-core/fake-browser/auto` as a setup file | Repo already on Jest: keep Jest, swap mocks to the same fake-browser setup file |
-| Popup / options UI components | Vitest + `jsdom` + Testing Library for the repo's UI framework | — |
-| E2E (built extension in a real browser) | `@playwright/test` with `chromium.launchPersistentContext` and the bundled Chromium (`channel: 'chromium'`) | Puppeteer when you need its extension APIs: `browser.installExtension()`, `page.triggerExtensionAction()` (real popup), content-script realm evaluation, `worker.close()` |
+| Unit / integration | Vitest + in-memory extension APIs: WXT uses `WxtVitest()`; others `@webext-core/fake-browser/auto` as a setup file | Repo on Jest: keep Jest, swap mocks to the same setup file |
+| Popup / options components | Vitest + `jsdom` + the UI framework's Testing Library | — |
+| E2E (built extension) | `@playwright/test`, `chromium.launchPersistentContext`, bundled Chromium (`channel: 'chromium'`) | Puppeteer for `browser.installExtension()`, `page.triggerExtensionAction()` (real popup), content-script realm evaluation, `worker.close()` |
 
-Why: `jest-chrome` and `sinon-chrome` are unmaintained (last releases 2022 and 2019); `fake-browser` behaves like the real APIs (storage persists, `sendMessage` fires `onMessage`), so tests assert outcomes instead of mock calls. WXT's docs recommend Playwright for extension E2E.
+`jest-chrome` and `sinon-chrome` are unmaintained (last releases 2022 and 2019); `fake-browser` behaves like the real APIs (storage persists, `sendMessage` fires `onMessage`), so assert outcomes, not mock calls.
 
-## Workflow
+## Write and run
 
-Copy and track:
+1. Detect framework (`wxt.config.*`, `plasmo`, `@crxjs`), runner, existing tests, package manager. Pure logic, storage, messaging → unit/integration; real browser behavior (content script on a page, popup against the real service worker, SW restart) → E2E.
+2. Add config only if missing. Read [unit-integration-testing.md](references/unit-integration-testing.md) for Vitest/Jest setup and unit, integration, or component tests; [chrome-api-mocks.md](references/chrome-api-mocks.md) when an API is unimplemented, or for event triggering, error paths, test data; [e2e-testing-playwright.md](references/e2e-testing-playwright.md) for E2E fixtures, extension pages, content scripts, worker termination, CI; [e2e-puppeteer.md](references/e2e-puppeteer.md) for the real toolbar popup, runtime install/uninstall, isolated-world evaluation, or an existing Puppeteer suite.
+3. Cover the changed behavior: a bug fix gets one regression test; a feature gets its contract (happy path plus a failure/edge case); a broad suite only when the user asks for coverage.
+4. Run the narrowest command (e.g. `npx vitest run src/foo.test.ts`, `npx playwright test e2e/popup.spec.ts`). E2E loads the build output, so build first (`wxt build`, `plasmo build`, `vite build`). Decide from the output whether a failure is a test bug or a product bug; fix or report the product bug.
 
-```
-- [ ] 1. Detect: framework (wxt.config.*, package.json "plasmo", vite.config + @crxjs), runner (vitest/jest/playwright in devDependencies, existing *.test.* / e2e/), package manager (lockfile)
-- [ ] 2. Choose layer: pure logic, storage, messaging → unit/integration; real browser behavior (content script on a page, popup rendering against the real service worker, SW restart) → E2E
-- [ ] 3. Add minimal config only if missing (see references)
-- [ ] 4. Write tests for the changed behavior: happy path, one failure/edge case, regression case for a bug fix
-- [ ] 5. Run the narrowest command (e.g. `npx vitest run src/foo.test.ts`, `npx playwright test e2e/popup.spec.ts`)
-- [ ] 6. On failure: decide test bug vs. product bug from the output; fix the test, or fix/report the product bug; re-run until green
-- [ ] 7. Run the full affected suite once at the end
-```
+## Gotchas
 
-Calibrate scope: a bug fix gets one regression test; a new feature gets tests for its contract; build a broad suite only when the user asks for coverage. For E2E, build first (`wxt build`, `plasmo build`, `vite build`) — tests load the build output, not the sources.
+- **Branded Chrome ignores side-loading flags**: `--load-extension` was removed in Chrome 137 and `--disable-extensions-except` in 139 for official builds; Edge removed them too. Use Playwright's bundled Chromium or Puppeteer's Chrome for Testing; don't set `channel: 'chrome'`.
+- **Headless works** (no `xvfb` in CI): Playwright needs `channel: 'chromium'` (default headless-shell doesn't load extensions); Puppeteer's default `headless: true` is new headless.
+- **Build output**: WXT `.output/chrome-mv3`, Plasmo `build/chrome-mv3-prod`, Vite/CRXJS `dist`; must contain `manifest.json`.
+- **Extension ID**: read from the service worker URL. For a stable ID across machines (server allow-lists), add a manifest `key`.
+- **Popup as a tab** (`popup.html`) has no popup size, and `tabs.query({active: true})` returns its own tab: accept `?tab=<id>` in tests, or use Puppeteer's real popup.
+- **SW restarts**: workers stop after ~30 s idle and lose memory. Terminate-then-retry E2E test any feature keeping state in globals.
+- **fake-browser limits**: unimplemented APIs (`runtime.getManifest`, `tabs.sendMessage`, `scripting`, `sidePanel`, …) throw `MockNotImplementedError`; stub with `vi.spyOn`. Events other than `runtime.onMessage` and storage/tabs changes need `.trigger(...)`.
+- **`fakeBrowser.reset()` drops listeners registered at import time**: register in an exported function called after reset, or re-import after `vi.resetModules()`.
+- **WXT `#imports`**: mock the real path (`vi.mock('wxt/utils/inject-script', …)`); find it in `.wxt/types/imports-module.d.ts` (`wxt prepare` if missing).
+- Content scripts don't run on `chrome://` or the Web Store; serve a local `http(s)` fixture page.
+- Playwright E2E: `workers: 1`, since each test launches its own persistent context.
 
-## Key gotchas
+## Done when
 
-- **Branded Google Chrome ignores side-loading flags.** `--load-extension` was removed in Chrome 137 and `--disable-extensions-except` in Chrome 139 for official Chrome builds; Microsoft Edge removed them too. Run E2E on Chromium or Chrome for Testing: Playwright's bundled Chromium, or Puppeteer's default Chrome for Testing. Don't set `channel: 'chrome'`.
-- **Headless works.** Extensions load in new headless mode: Playwright needs `channel: 'chromium'` (the default headless-shell binary does not load extensions); Puppeteer's default `headless: true` is new headless. No `xvfb` needed in CI.
-- **Point E2E at the build output**: WXT `.output/chrome-mv3`, Plasmo `build/chrome-mv3-prod`, Vite/CRXJS `dist`. The folder must contain `manifest.json`.
-- **Extension ID**: read it from the service worker URL (`chrome-extension://<id>/...`). For a stable ID across machines (e.g. server allow-lists), add a manifest `key`.
-- **Popup opened as a tab** (`chrome-extension://<id>/popup.html`) is not a real popup: no popup size, and `tabs.query({active: true})` returns the popup's own tab. Let the popup accept `?tab=<id>` in tests, or use Puppeteer's real-popup path.
-- **Service worker restarts**: MV3 workers stop after ~30 s idle and lose in-memory state. Add a terminate-then-retry E2E test for any feature that keeps state in globals.
-- **fake-browser limits**: unimplemented APIs (`runtime.getManifest`, `tabs.sendMessage`, `scripting`, `sidePanel`, …) throw `MockNotImplementedError` — stub them with `vi.spyOn`. Events other than `runtime.onMessage` and storage/tabs changes need `.trigger(...)`.
-- **`fakeBrowser.reset()` in `beforeEach` also drops listeners registered at import time.** Register listeners in an exported function and call it after the reset, or re-import the module after `vi.resetModules()`.
-- **WXT `#imports`**: mock the real module path (`vi.mock('wxt/utils/inject-script', …)`), not `#imports`; find it in `.wxt/types/imports-module.d.ts` (run `wxt prepare` if missing).
-- Content scripts don't run on `chrome://` pages or the Chrome Web Store; E2E content-script tests need an `http(s)` page — serve a local fixture page rather than hitting the internet.
-- Run Playwright E2E with `workers: 1`: every test launches its own browser with a persistent context.
-
-## Output
-
-- Test config (only what was missing), test files next to the code (`*.test.ts`) or in `e2e/` (`*.spec.ts`), and `package.json` scripts (`test`, `test:e2e`) if absent.
-- Final message: what is covered, the exact command run and its pass/fail result, and anything not covered (e.g. real popup sizing, Firefox) with the reason.
-
-## References
-
-- [unit-integration-testing.md](references/unit-integration-testing.md) — read when setting up Vitest/Jest or writing unit, integration, or popup component tests.
-- [chrome-api-mocks.md](references/chrome-api-mocks.md) — read when a test needs an API fake-browser doesn't implement, event triggering, error paths, or test data helpers.
-- [e2e-testing-playwright.md](references/e2e-testing-playwright.md) — read when writing E2E tests: fixtures, extension ID, popup and extension pages, content scripts, service worker evaluation and termination, CI.
-- [e2e-puppeteer.md](references/e2e-puppeteer.md) — read when a test needs the real toolbar popup, runtime install/uninstall, content-script isolated-world evaluation, or the repo already has a Puppeteer suite.
+The new tests pass (or a product bug is reported), with only missing config added, files next to code (`*.test.ts`) or in `e2e/` (`*.spec.ts`), and `test`/`test:e2e` scripts if absent. Final message: what is covered, exact command and result, what is not covered (e.g. real popup sizing, Firefox) and why.

@@ -14,7 +14,8 @@ const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MAX_LINES = 150;
 const CONTENTS_THRESHOLD = 100;
 const DESCRIPTION_MAX = 1024;
-const DESCRIPTION_WARN = 400;
+const DESCRIPTION_WARN = 220; // always loaded, in every session
+const SKILL_BYTES_WARN = 7000; // ~1.7k tokens per invocation
 const SHORT_DESCRIPTION_MAX = 80;
 const BANNED = [
   { re: /docs-seeker/, label: '`docs-seeker` (skill not bundled in this repo)' },
@@ -292,7 +293,7 @@ function checkFrontmatter(skillDir, text, report) {
     report.error('frontmatter "description" is required');
   } else {
     if (description.length > DESCRIPTION_MAX) report.error(`description is ${description.length} chars (max ${DESCRIPTION_MAX})`);
-    else if (description.length > DESCRIPTION_WARN) report.warn(`description is ${description.length} chars (target 200–350)`);
+    else if (description.length > DESCRIPTION_WARN) report.warn(`description is ${description.length} chars (warn above ${DESCRIPTION_WARN})`);
     if (/[<>]/.test(description)) report.error('description must not contain "<" or ">"');
     if (/\n/.test(description)) report.error('description must be a single line');
     if (styles.description !== 'double') report.warn('description should be a double-quoted string');
@@ -307,6 +308,8 @@ function checkFrontmatter(skillDir, text, report) {
 function checkLineLimits(skillDir, skillText, report) {
   const n = countLines(skillText);
   if (n > MAX_LINES) report.error(`SKILL.md has ${n} lines (max ${MAX_LINES})`);
+  const bytes = Buffer.byteLength(skillText);
+  if (bytes > SKILL_BYTES_WARN) report.warn(`SKILL.md is ${bytes} bytes (warn above ${SKILL_BYTES_WARN}); move detail to references/`);
   for (const file of walkFiles(join(skillDir, 'references')).filter((f) => f.endsWith('.md'))) {
     const rel = toPosix(relative(skillDir, file));
     const text = readFileSync(file, 'utf8');

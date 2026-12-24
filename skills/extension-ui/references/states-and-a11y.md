@@ -12,13 +12,14 @@ Popups and new tab pages are opened with intent and judged in the first ~100 ms.
 
 Short, specific, one recovery action. Keep technical details in the console.
 
-| State | Example |
-|---|---|
-| Empty | "No saved pages yet. Click **Save page** on any site to add it." [Save this page] |
-| Error | "Couldn't reach the server. Your saved items are still here." [Retry] |
-| Permission needed | "To highlight terms on example.com, allow access to this site." [Allow access] |
-| Unsupported page | "Extensions can't run on Chrome settings or Web Store pages. Open a regular website to use this." (page actions disabled, not hidden) |
-| Signed out | "Sign in to sync across devices." [Sign in] plus whatever works signed out |
+| State | Extension-specific trigger | Show | Example |
+|---|---|---|---|
+| Loading | Waiting on storage/service worker/network | Skeleton in the final layout; cached `chrome.storage` data first | (no copy) |
+| Empty | No data yet | What will appear here + the first action | "No saved pages yet. Click **Save page** on any site to add it." [Save this page] |
+| Error | Network/API/messaging failure | Plain cause + Retry | "Couldn't reach the server. Your saved items are still here." [Retry] |
+| Permission needed | Host or optional permission not granted | Why it is needed + button that calls `chrome.permissions.request` | "To highlight terms on example.com, allow access to this site." [Allow access] |
+| Unsupported page | Active tab is `chrome://`, the Chrome Web Store, or another page content scripts can't access | Explain and disable (not hide) page actions instead of failing silently | "Extensions can't run on Chrome settings or Web Store pages. Open a regular website to use this." |
+| Signed out / offline | Extension has accounts or remote data | Sign-in or cached read-only view | "Sign in to sync across devices." [Sign in] plus whatever works signed out |
 
 ## Permission-denied handling
 

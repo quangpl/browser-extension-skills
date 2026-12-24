@@ -70,6 +70,8 @@ Canonical reference: https://developer.chrome.com/docs/extensions/reference/mani
 - [ ] No remote code: no CDN <script>, no eval, no fetched JS executed
 ```
 
+The audit script picks the manifest from `--manifest`, then `manifest.json` in root/`src/`/`public/`, built output, dev build, and finally a static parse of `wxt.config` or `package.json#manifest`; it scans `.js/.ts/.jsx/.tsx/.mjs/.vue/.svelte` outside `node_modules`, `.git`, and build dirs.
+
 ## Load errors and fixes
 
 Load the build at `chrome://extensions` (Developer mode → Load unpacked) and read the error dialog plus the "Errors" button.

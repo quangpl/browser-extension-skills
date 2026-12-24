@@ -81,7 +81,7 @@ chrome.alarms.onAlarm.addListener((a) => { if (a.name === "sync") void syncData(
 
 ## DOM work → offscreen document
 
-The worker has no `document`, `window`, `DOMParser`, `Audio`, canvas-on-DOM, or `navigator.clipboard` write access. Move that code to an offscreen document. Only `chrome.runtime` is available inside it; talk to it via messages.
+The worker has no `document`, `window`, `DOMParser`, `Audio`, canvas-on-DOM, or `navigator.clipboard` write access, and no `XMLHttpRequest` (use `fetch()`). Move that code to an offscreen document. Only `chrome.runtime` is available inside it; talk to it via messages.
 
 ```ts
 // service worker

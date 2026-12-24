@@ -26,7 +26,7 @@ Rejections can trigger a re-review of the published version, so fix the root cau
    - Listing → rewrite per Keyword Spam / Listing Requirements; add missing icon, screenshots, description.
    - Functionality → reviewers could not use a feature: add `store/test-instructions.md` content (test account, steps, region notes) to the dashboard Test instructions tab.
    - Code → remove remotely hosted code, deobfuscate, keep code readable.
-4. Bump the version, rebuild, re-run the package verification loop.
+4. Bump the version, rebuild, re-verify the package (load unpacked, check the zip contents).
 5. Resubmit with a short note in the Test instructions tab: what was flagged, what changed, how to verify.
 6. Confirm with the user before the upload/publish call, as for any release.
 

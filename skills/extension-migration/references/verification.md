@@ -1,6 +1,6 @@
 # Verifying an MV3 migration
 
-Use this at workflow step 7. Record results as the "verification evidence" section of the final message.
+Use this at workflow step 5. Record results as the "verification evidence" section of the final message.
 
 ## Load and smoke test
 

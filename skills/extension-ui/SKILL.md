@@ -1,6 +1,6 @@
 ---
 name: extension-ui
-description: "Designs and polishes Chrome extension UI: popup, side panel, options page, new tab, content-script overlays (Shadow DOM). Use when asked to build, restyle, fix layout of, add dark mode to, or make an extension UI look better. Not for feature logic or Chrome API wiring (use extension-dev) or icons (use extension-assets)."
+description: "Designs and polishes extension UI: popup, side panel, options page, content-script overlays. Use for layout, styling, or dark mode. Not for feature logic (extension-dev)."
 license: MIT
 metadata:
   author: quangpl
@@ -12,20 +12,20 @@ metadata:
 > **🚀 Upgrade to Premium**
 > Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
 
-Build and polish the visible surfaces of a browser extension so they look deliberate, fit the browser's hard size limits, and stay usable in light/dark mode and by keyboard.
+Make extension surfaces that fit the browser's size limits and work in light/dark mode and by keyboard.
 
 ## Stack default
 
-Match what the repo already uses; adding a second UI library to an existing extension is the most common way to bloat bundles and fork the visual language.
+Match what the repo already uses; a second UI library bloats bundles and forks the visual language.
 
 | Repo has | Use |
 |---|---|
 | A component library / design tokens already | Extend it. Add tokens, don't replace them |
 | React, no UI library | Tailwind CSS v4 + shadcn/ui (copy-in components, Radix a11y) |
-| Vue / Svelte / Solid, no UI library | Tailwind CSS v4 + hand-written components from the tokens below |
-| No framework | Plain CSS with custom properties (tokens below), no build-time CSS framework |
+| Vue / Svelte / Solid, no UI library | Tailwind CSS v4 + hand-written components from the shared tokens |
+| No framework | Plain CSS with custom properties, no build-time CSS framework |
 
-Setup commands and token files: [design-system.md](references/design-system.md).
+Read [design-system.md](references/design-system.md) when setting up tokens, Tailwind v4, shadcn/ui, daisyUI or a stored dark-mode override.
 
 ## Surface limits
 
@@ -36,11 +36,11 @@ Setup commands and token files: [design-system.md](references/design-system.md).
 | Options / new tab | Full tab. Constrain content width; new tab must paint instantly |
 | Content-script UI | Lives inside someone else's page. Isolate with a Shadow DOM (or iframe); page CSS, `rem`, fonts and z-index all leak |
 
-Per-surface layout, side panel APIs, focus, and commands: [surfaces.md](references/surfaces.md). Injected UI: [content-script-ui.md](references/content-script-ui.md).
+Read [surfaces.md](references/surfaces.md) when sizing or structuring a popup, side panel, options, new tab or DevTools panel, or wiring `chrome.sidePanel`, focus or `commands` shortcuts. Read [content-script-ui.md](references/content-script-ui.md) when injecting any UI into web pages.
 
 ## Design defaults
 
-Frontier models drift toward generic SaaS dashboards. Use these concrete defaults unless the repo's design system says otherwise:
+Unless the repo's design system says otherwise:
 
 - **Width**: popup `360px` (range 320–400). Side panel fluid from 320 px up; test at 320 and 600.
 - **Spacing**: 4 px scale: 4 / 8 / 12 / 16 / 24. Popup/side panel outer padding 12; gap between sections 16; inside a row 8.
@@ -49,55 +49,24 @@ Frontier models drift toward generic SaaS dashboards. Use these concrete default
 - **Color**: one accent (brand or `#1a73e8`), neutral grays, semantic red/amber/green only for status. Define light and dark tokens together; never ship light-only.
 - **Structure**: header 40–44 px (16–20 px icon + name + one trailing action such as settings), scrollable body, optional sticky footer for the primary action. One primary button per view.
 - **Avoid**: gradients and hero banners in a 360 px popup, cards nested in cards, emoji as icons, centered body text, more than one accent, placeholder lorem.
-- **Motion**: 120–180 ms opacity/transform only, disabled under `prefers-reduced-motion`.
+- **Motion**: 120–180 ms opacity/transform only, off under `prefers-reduced-motion`.
 
-### States to always render
-
-Every view that loads or depends on access ships all of these, each with one recovery action:
-
-| State | Extension-specific trigger | Show |
-|---|---|---|
-| Loading | Waiting on storage/service worker/network | Skeleton in the final layout (delay ~150 ms to avoid flashing); render cached `chrome.storage` data first |
-| Empty | No data yet | What will appear here + the first action |
-| Error | Network/API/messaging failure | Plain cause + Retry; details in console, not UI |
-| Permission needed | Host or optional permission not granted | Why it is needed + button that calls `chrome.permissions.request` |
-| Unsupported page | Active tab is `chrome://`, the Chrome Web Store, or another page content scripts can't access | Explain and disable page actions instead of failing silently |
-| Signed out / offline | When the extension has accounts or remote data | Sign-in or cached read-only view |
-
-Copy patterns and a11y specifics for these states: [states-and-a11y.md](references/states-and-a11y.md).
+Every view that loads or depends on access renders loading, empty, error, permission-needed, unsupported-page and (with accounts or remote data) signed-out/offline states, each with one recovery action. Read [states-and-a11y.md](references/states-and-a11y.md) when writing these states or onboarding, or doing the accessibility pass.
 
 ## Workflow
 
-```
-- [ ] 1. Inspect: framework (WXT/Plasmo/CRXJS/vanilla), entrypoints, existing CSS/tokens/component library, screenshots of current UI
-- [ ] 2. Pick stack per the table above; reuse existing tokens/components
-- [ ] 3. Implement layout + tokens (light+dark) + all states for each surface touched
-- [ ] 4. Build and load unpacked; screenshot each surface in light and dark at its real size
-- [ ] 5. Fix what the screenshots show (overflow, clipping, contrast, focus ring, empty/error look); repeat 4–5
-- [ ] 6. Keyboard pass: Tab through, Esc behavior, focus on open
-```
-
-1. **Inspect first.** Read `package.json`, `wxt.config.*` / Plasmo `package.json#manifest` / `manifest.json`, and the surface entrypoints (`entrypoints/popup/`, `popup.tsx`, `sidepanel/`, `options/`, content scripts). Note existing tokens, Tailwind config or `@theme`, and component folders. If the user only asked for review, report prioritized findings (with file:line) before editing.
-2. **Implement** in the existing file layout. Put tokens in one shared CSS file imported by every extension page so popup, side panel and options match.
-3. **Verify visually.** Run the dev or build command (`wxt` / `plasmo dev` / `vite build`), load the output dir via `chrome://extensions` → Developer mode → Load unpacked. If the harness has a browser tool, open `chrome-extension://<id>/popup.html` (or `sidepanel.html`, `options.html`) in a tab with the viewport set to the surface size (e.g. 360×600, 320×800) and capture screenshots with `prefers-color-scheme` light and dark. A tab is not identical to the real popup (no auto-sizing), so also check the real popup once if possible. Without a browser tool, state that the UI was not visually verified and list what to check.
-4. **Iterate** until screenshots show no overflow at the minimum width, no unreadable contrast, visible focus, and every state renders.
+1. **Inspect** `package.json`, `wxt.config.*` / Plasmo `package.json#manifest` / `manifest.json`, the surface entrypoints, existing tokens, Tailwind config or `@theme`, component folders, and current screenshots. If the user only asked for review, report prioritized findings (with file:line) before editing.
+2. **Implement** in the existing file layout: layout, light + dark, all states. Put tokens in one shared CSS file imported by every extension page.
+3. **Verify** once built and loaded unpacked. With a browser tool, open `chrome-extension://<id>/popup.html` (or `sidepanel.html`, `options.html`) at the surface size (e.g. 360×600, 320×800), screenshot with `prefers-color-scheme` light and dark, and check overflow, clipping, contrast, focus ring, empty/error states, Tab/Esc and focus on open. A tab does not auto-size like the real popup, so also check the real popup if possible. Without a browser tool, say the UI was not visually verified and list what to check.
 
 ## Gotchas
 
 - Popup height is content-driven: an async render that starts empty makes the popup open tiny and then jump. Give the root a `min-height` that matches the loaded layout.
-- `window.close()` closes the popup, and so does anything that moves focus away (e.g. `chrome.tabs.create({ active: true })`), so write state before navigating.
+- `window.close()` or anything that moves focus away (e.g. `chrome.tabs.create({ active: true })`) closes the popup; write state first.
 - Fonts: bundle `woff2` files in the extension. MV3's default CSP restricts scripts, not fonts, but remote fonts fail offline, flash on every popup open, and send a third-party request on each view. Prefer the system stack.
-- Each surface evaluates `prefers-color-scheme` independently; content-script UI should follow the user's preference, not guess from the host page colors. Set `color-scheme: light dark` so scrollbars and form controls match.
+- Each surface evaluates `prefers-color-scheme` independently; content-script UI should follow the user's preference, not guess from the host page colors. Set `color-scheme: light dark`.
 - The service worker has no DOM/`matchMedia`; theme-dependent action icons need a page (popup/offscreen) to report the scheme.
 
-## Output
+## Done when
 
-- Edited/added UI source files, one shared token stylesheet, and any config changes (Tailwind/PostCSS) in the repo's existing layout.
-- Final message: surfaces changed, design decisions (width, tokens, stack) in one short list, verification evidence (screenshots taken or exact manual checks remaining), and any feature logic gaps to hand to extension-dev.
-
-## References
-
-- [surfaces.md](references/surfaces.md): read when sizing/structuring popup, side panel, options, new tab or DevTools panel, wiring `chrome.sidePanel` open/close behavior, focus on open, or `commands` shortcuts.
-- [content-script-ui.md](references/content-script-ui.md): read when injecting any UI into web pages (WXT `createShadowRootUi`/`createIntegratedUi`/`createIframeUi`, Plasmo CSUI, vanilla Shadow DOM), or fixing style leakage, `rem` scaling, fonts or z-index on host pages.
-- [design-system.md](references/design-system.md): read when setting up tokens, Tailwind v4, shadcn/ui or daisyUI, or a dark-mode toggle with a stored override.
-- [states-and-a11y.md](references/states-and-a11y.md): read when writing loading/empty/error/permission states, onboarding, or doing the accessibility pass.
+The touched surfaces fit at minimum width with readable contrast in light and dark, visible focus, and every state rendering. The final message states surfaces changed; design decisions (width, tokens, stack) in a short list; screenshots taken or manual checks remaining; logic gaps to hand to extension-dev.

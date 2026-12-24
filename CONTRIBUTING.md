@@ -28,9 +28,9 @@ skills/extension-your-skill/
    ---
    ```
    - `name`: lowercase letters, digits, single hyphens; ≤ 64 chars; equals the folder name; no `anthropic`/`claude`.
-   - `description`: double-quoted single line, 1–1024 chars (spec limit), target 200–350 (every installed skill's description loads into every session, and Codex shortens long skill lists), no `<` or `>`.
+   - `description`: double-quoted single line, 1–1024 chars (spec limit), at most about 200 (every installed skill's description loads into every session, and Codex shortens long skill lists), no `<` or `>`.
    - No harness-specific keys (`when_to_use`, `argument-hint`, `allowed-tools`, …); claude.ai and the Skills API reject unknown keys.
-2. **Size:** `SKILL.md` ≤ 150 lines. Each reference ≤ 150 lines; references over 100 lines start with a `## Contents` list.
+2. **Size:** `SKILL.md` ≤ 150 lines and about 6,000 bytes (the validator warns above 7,000); it is a router, so detail goes in references. Each reference ≤ 150 lines; references over 100 lines start with a `## Contents` list.
 3. **Links:** every file mentioned in `SKILL.md` exists, and every file in `references/` and `scripts/` is linked from `SKILL.md` with a relative markdown link plus a "read when …" cue, e.g. `[scan-checklist.md](references/scan-checklist.md) — read when scanning manifest permissions`. References never link to other references (one level deep).
 4. **`agents/openai.yaml`:**
    ```yaml
@@ -45,7 +45,9 @@ skills/extension-your-skill/
 
 Third person, most distinctive keywords in the first ~120 characters (agents truncate descriptions when many skills are installed):
 
-`"<What it does, key nouns first>. Use when <trigger contexts and literal user phrases>. Not for <adjacent job> (use <sibling-skill>)."`
+`"<What it does, key nouns first>. Use when <triggers>. Not for <adjacent job> (<sibling-skill>)."`
+
+Add the `Not for` clause only where a sibling skill could plausibly be picked by mistake.
 
 ## Skill boundaries
 
@@ -54,7 +56,9 @@ Each job has exactly one owning skill, and descriptions say where adjacent work 
 ## Writing the body
 
 - Add only what a frontier model doesn't already know: defaults, decisions, exact commands, gotchas, version-sensitive facts, failure modes.
-- Structure: purpose line, default/decision table, numbered workflow with a verification loop (e.g. build → load unpacked → check the service worker console), key gotchas, output contract, references list.
+- Structure: purpose line, default/decision table, one short numbered workflow with each step stated once, key gotchas, a `Done when` section (completion state and what the final message reports). Link each reference once, where it is needed, with a "read when …" cue.
+- Verification is one proportional step (e.g. build → load unpacked → check the affected console). Current models check their own work; repeated "verify until clean" text costs tokens and causes over-testing.
+- No recipes or "copy this checklist" instructions; give the goal, the defaults and the facts, and let the agent sequence the work.
 - State constraints calmly with the reason; no ALL-CAPS emphasis or "Do NOT just explain"/"(Execute This)" crutches, and no "When to Activate" section that restates the description.
 - Default and proceed: infer from the repo, use the stated default, and do reversible work first. Ask for confirmation only before irreversible or external actions (publishing to the CWS, live payment keys, production deploys, deleting user files).
 - Harness-neutral: don't assume `.claude/` paths or reference tools/skills not in this repo. To fetch docs, say "fetch the current docs (llms.txt or a docs MCP if available, otherwise web fetch)".

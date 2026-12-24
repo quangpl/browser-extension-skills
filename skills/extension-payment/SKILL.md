@@ -1,6 +1,6 @@
 ---
 name: extension-payment
-description: "Adds monetization to Chrome/browser extensions: picks a provider (Stripe, Paddle, ExtensionPay, etc.), wires checkout, license checks, freemium limits, trials. Use when the user says payment, monetize, paywall, subscription, pro/premium tier, license key, or billing. Not for server endpoints or webhook infrastructure (use extension-backend)."
+description: "Adds paid plans to a browser extension: provider choice, checkout, license checks, freemium, trials. Use for monetization, paywalls, or billing. Not for general server code (extension-backend)."
 license: MIT
 metadata:
   author: quangpl
@@ -12,85 +12,56 @@ metadata:
 > **🚀 Upgrade to Premium**
 > Get the Premium version at [https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)
 
-Add paid tiers to an extension: provider choice, checkout from the extension UI, server-verified entitlements, and feature gating. Build everything in test mode; going live is the user's call.
+Build in test mode.
 
-## Choose the setup (infer, don't interview)
+## Choose the setup
 
-Infer the payment model (one-time, subscription, freemium, trial, license key) and constraints from the request and the repo: existing provider SDKs in any `package.json` (`stripe`, `@paddle/paddle-node-sdk`, `@polar-sh/sdk`, `dodopayments`, `creem`, `extpay`, `@lemonsqueezy/*`), an existing backend, auth already in place, and the developer's country if stated.
+Infer model (one-time, subscription, freemium, trial, license key) and constraints from the request and repo: provider SDKs in any `package.json` (`stripe`, `@paddle/paddle-node-sdk`, `@polar-sh/sdk`, `dodopayments`, `creem`, `extpay`, `@lemonsqueezy/*`), existing backend and auth, the developer's country if stated.
 
-| Situation | Default | Why |
-|---|---|---|
-| Provider already integrated | Keep it | Migrations cost more than they save |
-| No backend and none wanted, low-stakes features | ExtensionPay (`extpay`) | Stripe-backed hosted service; no server to run |
-| Solo/small team selling globally (the common case) | Stripe Checkout with Managed Payments if the business location is eligible; otherwise Paddle | Merchant of Record (MoR) handles VAT/sales tax, disputes, refunds |
-| Selling license keys to anonymous users | Polar or Dodo Payments | Built-in keys with public validate endpoints |
-| Registered business wanting lowest fees/full control | Stripe gateway + Stripe Tax | You are the seller; you own tax filing |
-| Lemon Squeezy | Existing integrations only | Stripe acquired it; its team now points users to Stripe Managed Payments |
+| Situation | Default |
+|---|---|
+| Provider already integrated | Keep it |
+| No backend and none wanted, low-stakes features | ExtensionPay (`extpay`): hosted, Stripe-backed |
+| Solo/small team selling globally (common case) | Stripe Checkout with Managed Payments if the business location is eligible, else Paddle. Both are Merchant of Record (MoR: handles VAT/sales tax, disputes, refunds) |
+| License keys for anonymous users | Polar or Dodo Payments (public validate endpoints) |
+| Registered business wanting lowest fees/full control | Stripe gateway + Stripe Tax; you are the seller and file tax |
+| Lemon Squeezy | Existing integrations only; Stripe acquired it and its team points users to Stripe Managed Payments |
 
-Tell the user the pick plus a one-line reason, then proceed. Ask once, batched, only if the choice materially changes the build and cannot be inferred (e.g. "Do you want to run a backend?" when nothing in the repo or request says). Continue independent work meanwhile.
+State the pick and why, then proceed. Ask (once, batched) only if the choice materially changes the build and cannot be inferred, e.g. whether to run a backend. Fees, payout countries, and eligibility change often: link the provider pricing page instead of quoting numbers. Read [mor-vs-gateway.md](references/mor-vs-gateway.md) for questions about the choice, tax, or fees.
 
-Fees, payout countries, and eligibility change often — link the provider pricing page instead of quoting numbers. Tradeoffs and per-provider capabilities: [mor-vs-gateway.md](references/mor-vs-gateway.md).
+## Build
 
-## Workflow
+1. Provider APIs move fast: fetch current docs (llms.txt or a docs MCP if available, else web) before writing calls. Read [provider-quickstarts.md](references/provider-quickstarts.md) for SDK calls, webhook verification, license validation, sandbox switches, llms.txt URLs.
+2. Backend: `POST /api/v1/checkout` → `{ url }`, `POST /api/v1/webhooks/:provider`, `GET /api/v1/entitlement` → `{ plan, status, features, currentPeriodEnd }`, plus a customer-portal endpoint for subscriptions (or ExtensionPay). With no server yet, write the contract and handlers; extension-backend scaffolds the server when available. Read [integration-architecture.md](references/integration-architecture.md) for request/response shapes, webhook rules, identity, and extension code.
+3. Extension: upgrade button opens hosted checkout with `chrome.tabs.create`. MV3 extension pages cannot load remote scripts, so overlay/embedded checkouts (Paddle.js, Stripe.js, Dodo overlay) run on your website. Refresh the entitlement after payment (success page → `externally_connectable` message as a hint, or re-check on popup open).
+4. Gate features through one entitlement helper; add restore/manage-subscription entries. Entitlements are account-based by default; for license keys, usage-limited freemium, trials, or gating UI read [extension-licensing-patterns.md](references/extension-licensing-patterns.md).
+5. Verify in test mode, with local webhook forwarding (e.g. `stripe listen --forward-to localhost:3000/api/v1/webhooks/stripe`) or a tunnel:
+   - load the built extension, upgrade with the provider's test card;
+   - webhook arrives with a verified signature and the entitlement row changes;
+   - reopening the popup unlocks pro without reinstalling;
+   - cancel/refund in the dashboard revokes and locks after the next refresh;
+   - offline, the cache holds within grace, then falls back to free.
 
-```
-- [ ] 1. Pick provider + model (table above); state the choice
-- [ ] 2. Fetch current provider docs for the exact calls you will write
-- [ ] 3. Backend contract: checkout, webhook, entitlement endpoints (or ExtensionPay)
-- [ ] 4. Extension: upgrade button → hosted checkout tab → entitlement refresh
-- [ ] 5. Gate features via one entitlement helper; add restore/manage-subscription entry
-- [ ] 6. Test-mode loop until green (below)
-- [ ] 7. Hand over: env vars to set, live-mode switch steps, listing disclosure
-```
-
-1. **Docs.** Provider APIs move fast; fetch the current docs before writing calls (prefer the provider's llms.txt or a docs MCP if available, otherwise web fetch). Verified llms.txt URLs, SDK calls, webhook verification, and sandbox switches per provider: [provider-quickstarts.md](references/provider-quickstarts.md) — read when writing provider code.
-2. **Backend.** The extension never talks to the provider with secrets. Define `POST /api/v1/checkout` → `{ url }`, `POST /api/v1/webhooks/:provider`, `GET /api/v1/entitlement` → `{ plan, status, features, currentPeriodEnd }`, and (for subscriptions) a customer-portal endpoint. If the server doesn't exist yet, write the contract and the provider-specific handlers; scaffolding the server itself belongs to extension-backend when available. Request/response shapes and webhook rules: [integration-architecture.md](references/integration-architecture.md) — read when wiring extension ↔ backend.
-3. **Extension.** Open the provider's hosted checkout in a tab with `chrome.tabs.create`. MV3 extension pages cannot load remote scripts, so overlay/embedded checkouts (Paddle.js, Stripe.js, Dodo overlay) run on your website, not in the popup. After payment, refresh the entitlement (success page → `externally_connectable` message as a hint, or re-check on popup open).
-4. **Model.** Account-based entitlements by default; license keys, usage-limited freemium, and trials: [extension-licensing-patterns.md](references/extension-licensing-patterns.md) — read when the model is not plain account-based subscription or one-time purchase.
-
-### Feedback loop (test mode)
-
-Run the provider's local webhook forwarding (e.g. `stripe listen --forward-to localhost:3000/api/v1/webhooks/stripe`) or a tunnel, then:
-
-1. Build, load unpacked, click Upgrade → test checkout with the provider's test card.
-2. Confirm the webhook arrived with a verified signature and the entitlement row changed.
-3. Reopen the popup → pro features unlock without reinstalling.
-4. Cancel/refund in the provider dashboard → webhook → entitlement revoked → features lock after the next refresh.
-5. Go offline → cached entitlement holds within the grace window, then falls back to free.
-
-Fix and repeat until all five pass. Inspect the service worker console (`chrome://extensions` → Inspect views) for fetch/CORS errors.
+   For fetch/CORS errors, inspect the service worker console (`chrome://extensions` → Inspect views).
 
 ## Security invariants
 
-- **Secret keys stay on the server.** Anything in the extension bundle is public; only publishable/client tokens may ship.
-- **Entitlements come from the server.** A cached `isPro` in `chrome.storage` is editable by the user; treat it as a UI cache. Features that cost you money (AI calls, sync, storage) must be enforced server-side on every request.
-- **Verify every webhook signature** on the raw request body, and process events idempotently by event ID; unsigned webhooks let anyone grant themselves a license.
-- **Cache with a bounded offline grace**: refresh the entitlement every 12 h, on browser startup, and right after checkout completes; honor the last good entitlement for 3 days after the last successful check, then fall back to free. The server still enforces every paid feature call regardless of the cache.
-- **Link purchases to your user ID** through checkout metadata/custom data, not by matching emails.
-- **Live keys and real charges need the user's explicit go-ahead.** Default to test/sandbox keys in `.env.example`.
+- Secret keys stay on the server; the extension bundle is public, so only publishable/client tokens may ship.
+- A cached `isPro` in `chrome.storage` is user-editable UI cache: entitlements come from the server, which enforces features that cost you money (AI calls, sync, storage) server-side on every request.
+- Verify every webhook signature on the raw body and process idempotently by event ID; unsigned webhooks let anyone grant themselves a license.
+- Refresh the entitlement every 12 h, on browser startup, and after checkout; honor the last good one for 3 days after the last successful check, then fall back to free.
+- Link purchases to your user ID through checkout metadata/custom data, not by matching emails.
+- Live keys and real charges need the user's explicit go-ahead.
 
 ## Chrome Web Store payment rules
 
-From the [CWS Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies) ("Accepting Payment From Users"):
+From the [CWS Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies) ("Accepting Payment From Users"). CWS has no built-in payments.
 
 - If users must pay for basic functionality, say so in the listing description.
 - Describe what is sold honestly, post terms of sale including the refund policy, and identify yourself (not Google) as the seller.
-- Card and other sensitive data must be handled per PCI and privacy rules — use the provider's hosted checkout instead of collecting card details in extension UI.
-- Emails/IDs collected for billing count as user data in the privacy practices disclosure (listing work belongs to extension-publish when available).
+- Handle card data per PCI and privacy rules: use hosted checkout, not card fields in extension UI.
+- Billing emails/IDs count as user data in the privacy practices disclosure (extension-publish handles listings, if available).
 
-CWS has no built-in payments; all billing is external.
+## Done when
 
-## Output contract
-
-Produce:
-- Extension code: entitlement helper, upgrade/restore UI hooks, checkout launch, manifest changes (`identity` + `oauth2`, optional `externally_connectable`; API access via CORS for the extension origin rather than broad host permissions) with each addition justified.
-- Backend handlers or a contract file for checkout, webhook, entitlement endpoints, plus `.env.example` with test-mode variable names.
-
-Final message: provider chosen and why, files changed, test-loop results actually observed (or which steps could not run and why), env vars and dashboard steps the user must do, the live-mode switch as an explicit user decision, and the listing disclosure needed.
-
-## References
-
-- [mor-vs-gateway.md](references/mor-vs-gateway.md) — read when the user questions the provider choice or asks about tax/fees.
-- [provider-quickstarts.md](references/provider-quickstarts.md) — read when writing SDK calls, webhook verification, or license validation for a specific provider.
-- [integration-architecture.md](references/integration-architecture.md) — read when wiring the extension to the backend or defining endpoints.
-- [extension-licensing-patterns.md](references/extension-licensing-patterns.md) — read for license keys, freemium limits, trials, and gating UI.
+Extension code (entitlement helper, upgrade/restore hooks, checkout launch, each manifest addition justified: `identity` + `oauth2`, optional `externally_connectable`, API access via CORS for the extension origin rather than broad host permissions) and backend handlers or a contract file exist, with a test-mode `.env.example`. Final message: provider and why, files changed, test results actually observed (or what could not run), env/dashboard steps, live-mode switch (user's decision), listing disclosure.

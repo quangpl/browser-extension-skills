@@ -39,7 +39,7 @@ Sources: [Update the manifest](https://developer.chrome.com/docs/extensions/deve
 ```
 
 - Drop `"persistent"`. Add `"type": "module"` only if the worker uses `import`; otherwise use `importScripts()`.
-- Match patterns move from `permissions`/`optional_permissions` to `host_permissions`/`optional_host_permissions`. `activeTab` stays in `permissions`.
+- Match patterns move from `permissions`/`optional_permissions` to `host_permissions`/`optional_host_permissions`. `activeTab` stays in `permissions`. Host permissions are granted at install and users can revoke them.
 - Cross-browser: add `"scripts": ["bg.js"]` next to `service_worker` so Firefox loads it as an event page.
 
 ## content_security_policy
