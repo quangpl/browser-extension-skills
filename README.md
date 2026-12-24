@@ -1,20 +1,25 @@
 <div align="center">
 
-# Browser Extension Skills
+# Browser Extension Skills: Chrome Extension Development with AI Agents
 
-### AI-Powered Chrome Extension Development Toolkit
+### 12 agent skills for Claude Code, Codex, Cursor and other AI coding agents
 
-Production-grade skills for building, testing, analyzing, and publishing<br/>
-Chrome & browser extensions with AI coding agents.
+Open-source `SKILL.md` skills that teach your AI agent to create, debug, test, audit, monetize and publish<br/>
+**Manifest V3 Chrome extensions** with [WXT](https://wxt.dev/), [CRXJS](https://crxjs.dev/) or vanilla TypeScript.
+
+```bash
+npx skills add quangpl/browser-extension-skills
+```
 
 Created by [quangpl](https://github.com/quangpl)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-f97316.svg?style=flat-square)](https://developer.chrome.com/docs/extensions/develop/migrate)
-[![Skills](https://img.shields.io/badge/Skills-12-3b82f6.svg?style=flat-square)](#-skills-overview)
+[![Skills](https://img.shields.io/badge/Skills-12-3b82f6.svg?style=flat-square)](#chrome-extension-skills)
+[![skills.sh](https://skills.sh/b/quangpl/browser-extension-skills)](https://skills.sh/quangpl/browser-extension-skills)
 [![Sponsored by](https://img.shields.io/badge/Sponsored%20by-Extension%20Booster-7c3aed.svg?style=flat-square)](https://extensionbooster.net/)
 
-**[Get Started](#-installation)** · **[Skills](#-skills-overview)** · **[Quick Start](#-quick-start)** · **[Documentation](#-skill-details)** · **[Contributing](CONTRIBUTING.md)**
+**[Install](#installation)** · **[Skills](#chrome-extension-skills)** · **[Quick Start](#quick-start)** · **[Documentation](#skill-details)** · **[FAQ](#faq)** · **[Contributing](CONTRIBUTING.md)**
 
 </div>
 
@@ -38,18 +43,7 @@ The all-in-one platform for Chrome extension developers. Provides analytics, A/B
 
 ## Compatible AI Coding Agents
 
-| Agent                                                      | Type                | Skills Support                        |
-| ---------------------------------------------------------- | ------------------- | ------------------------------------- |
-| [Claude Code](https://docs.claude.com/en/docs/claude-code) | CLI / IDE extension | Native skill loading                  |
-| [Cursor](https://cursor.com/)                              | AI-powered IDE      | Via `.cursor/rules/`                  |
-| [Windsurf (Codeium)](https://codeium.com/windsurf)         | AI-powered IDE      | Via `.windsurfrules`                  |
-| [GitHub Copilot](https://github.com/features/copilot)      | IDE extension       | Via `.github/copilot-instructions.md` |
-| [Cline](https://github.com/cline/cline)                    | VS Code extension   | Via `.clinerules`                     |
-| [Aider](https://aider.chat/)                               | CLI agent           | Via `.aider.conf.yml` conventions     |
-| [Continue](https://continue.dev/)                          | IDE extension       | Via `.continue/` config               |
-| [Roo Code](https://roo.dev/)                               | VS Code extension   | Via `.roo/rules/`                     |
-| [Augment Code](https://www.augmentcode.com/)               | IDE extension       | Via project instructions              |
-| [Amazon Q Developer](https://aws.amazon.com/q/developer/)  | IDE extension       | Via project context                   |
+Each skill is a folder with a `SKILL.md` file in the open [Agent Skills](https://agentskills.io) format. The [Skills CLI](https://github.com/vercel-labs/skills) installs them into [Claude Code](https://code.claude.com/docs/en/overview), Codex, Cursor, GitHub Copilot, Windsurf, Gemini CLI, Cline, OpenCode and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Claude Code users can also install them as a [plugin](#claude-code-plugin).
 
 ---
 
@@ -70,7 +64,7 @@ They turn your AI coding agent into an extension development expert that can:
 
 ---
 
-## Skills Overview
+## Chrome Extension Skills
 
 | Skill                                                | Description                                                            | Use When                             |
 | ---------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------ |
@@ -93,7 +87,7 @@ They turn your AI coding agent into an extension development expert that can:
 
 ### Recommended: Using Skills CLI
 
-Install all skills at once using the [Skills CLI](https://github.com/vercel-labs/skills):
+Install all skills at once using the [Skills CLI](https://github.com/vercel-labs/skills) (needs Node.js 22.20 or newer):
 
 ```bash
 # Install all skills to your project
@@ -107,6 +101,18 @@ npx skills add quangpl/browser-extension-skills -s extension-create,extension-de
 
 # List available skills before installing
 npx skills add quangpl/browser-extension-skills -l
+
+# Install for one agent only (claude-code, codex, cursor, ...)
+npx skills add quangpl/browser-extension-skills -a cursor
+```
+
+### Claude Code plugin
+
+Run inside Claude Code:
+
+```
+/plugin marketplace add quangpl/browser-extension-skills
+/plugin install browser-extension-skills@browser-extension-skills
 ```
 
 ### Alternative: Manual Installation
@@ -178,7 +184,7 @@ Your agent activates `extension-publish` → validates listing → packages → 
 
 ## Skill Details
 
-### `extension-create`
+### Create a Chrome extension with WXT or CRXJS: `extension-create`
 
 Automatically scaffolds a Chrome extension using [WXT](https://wxt.dev/) or [create-crxjs](https://crxjs.dev/guide/installation/create-crxjs), chosen based on your UI framework. References [Chrome Extensions Samples](https://github.com/GoogleChrome/chrome-extensions-samples) for proven patterns.
 
@@ -193,7 +199,7 @@ Automatically scaffolds a Chrome extension using [WXT](https://wxt.dev/) or [cre
 **Supports:** React, Vue, Svelte, Solid, Vanilla TypeScript
 **Features:** Auto-scaffold, framework-based scaffolder pick, entrypoint generation, CRXJS templates
 
-### `extension-dev`
+### Develop and debug Chrome extensions: `extension-dev`
 
 Auto-detects your framework (WXT, CRXJS, vanilla) and UI library, then finds proper documentation to implement features.
 
@@ -203,7 +209,7 @@ Auto-detects your framework (WXT, CRXJS, vanilla) and UI library, then finds pro
 - [API Reference](https://developer.chrome.com/docs/extensions/reference/api) · [Permissions List](https://developer.chrome.com/docs/extensions/reference/permissions-list)
 - [WXT Docs](https://wxt.dev/) · [CRXJS Docs](https://crxjs.dev/)
 
-### `extension-manifest`
+### Generate a Manifest V3 `manifest.json`: `extension-manifest`
 
 Generates optimal `manifest.json` by analyzing your codebase for Chrome API usage. For CRXJS projects, validates the auto-generated manifest and Vite overrides.
 
@@ -212,26 +218,26 @@ Generates optimal `manifest.json` by analyzing your codebase for Chrome API usag
 - [Manifest Reference](https://developer.chrome.com/docs/extensions/reference/manifest)
 - [Permissions List](https://developer.chrome.com/docs/extensions/reference/permissions-list)
 
-### `extension-analyze`
+### Chrome extension security audit: `extension-analyze`
 
 Audits extensions for security vulnerabilities, performance issues, and Chrome Web Store policy compliance.
 
 **Checks:** Permissions, CSP, message handlers, storage security, XSS vectors, dependencies, CWS compliance
 
-### `extension-test`
+### Test Chrome extensions (Jest, Puppeteer): `extension-test`
 
 Sets up and runs unit, integration, and E2E tests for Chrome extensions.
 
 **Stack:** Jest for unit/integration, Puppeteer for E2E, Chrome API mocks
-**Key constraint:** Extensions cannot run in headless mode
+**Key constraint:** Headless E2E needs Chrome's new headless mode; `chrome-headless-shell` cannot load extensions
 
-### `extension-assets`
+### Extension icons and Chrome Web Store images: `extension-assets`
 
 Generates all required icons and Chrome Web Store listing assets.
 
 **Supports:** ImageMagick CLI generation, Gemini API for AI-generated images, prompt templates for manual generation
 
-### `extension-payment`
+### Monetize a Chrome extension: `extension-payment`
 
 Integrates payment gateways and Merchant of Record services into Chrome extensions. Asks user for provider preference, fetches docs, implements backend + extension integration.
 
@@ -239,7 +245,7 @@ Integrates payment gateways and Merchant of Record services into Chrome extensio
 **Patterns:** Account-based licensing, license keys, freemium with usage limits, trial periods
 **AI-assisted docs:** Stripe ([llms.txt](https://docs.stripe.com/llms.txt)), Polar ([llms.txt](https://docs.polar.sh/llms-full.txt))
 
-### `extension-backend`
+### Backend API for Chrome extensions: `extension-backend`
 
 Builds a secure backend API for extensions that need server-side logic. Auto-activates when the agent detects a need for auth, licensing, webhooks, or API proxying.
 
@@ -247,14 +253,14 @@ Builds a secure backend API for extensions that need server-side logic. Auto-act
 **Covers:** Google OAuth via `chrome.identity`, license verification, payment webhooks, CORS for extensions, rate limiting, input validation
 **Style guides:** [Google TypeScript](https://google.github.io/styleguide/tsguide.html) · [Google JavaScript](https://google.github.io/styleguide/jsguide.html)
 
-### `extension-ui`
+### Popup, side panel and options page UI: `extension-ui`
 
 Builds polished, professional extension UIs. Analyzes existing UI and suggests improvements for popup, sidepanel, and options pages.
 
 **Covers:** Extension UI constraints (popup 800x600, sidepanel 320-400px), design system setup (shadcn/ui, Tailwind, DaisyUI), dark mode, accessibility (WCAG AA), UX patterns (loading states, empty states, onboarding)
 **Stacks:** React + shadcn/ui, Vue + DaisyUI, Svelte + Tailwind, vanilla
 
-### `extension-review`
+### Prevent Chrome Web Store rejection: `extension-review`
 
 Scans extension source code for Chrome Web Store rejection risks based on [official troubleshooting docs](https://developer.chrome.com/docs/webstore/troubleshooting). Generates a clear Markdown or HTML report.
 
@@ -262,13 +268,13 @@ Scans extension source code for Chrome Web Store rejection risks based on [offic
 **Output:** Markdown or HTML report with severity, root cause, file locations, and step-by-step fixes
 **Verdict:** LIKELY APPROVED / NEEDS FIXES / WILL BE REJECTED
 
-### `extension-publish`
+### Publish to the Chrome Web Store: `extension-publish`
 
 Handles Chrome Web Store submission, listing optimization, and CI/CD automation. Supports both standard `chrome-webstore-upload` and CRXJS workflows.
 
 **Features:** Pre-submission checklist, listing SEO, common rejections guide, GitHub Actions workflow, CRXJS publish support
 
-### `extension-migration`
+### Migrate from Manifest V2 to V3: `extension-migration`
 
 Step-by-step migration from Manifest V2 to V3. Suggests adopting WXT or create-crxjs during migration for built-in MV3 support.
 
@@ -281,8 +287,8 @@ Step-by-step migration from Manifest V2 to V3. Suggests adopting WXT or create-c
 
 | Requirement                                                | Details                                                |
 | ---------------------------------------------------------- | ------------------------------------------------------ |
-| [Claude Code](https://docs.claude.com/en/docs/claude-code) | CLI or IDE extension                                   |
-| Node.js                                                    | v18+ recommended                                       |
+| AI coding agent                                            | Any agent that reads `SKILL.md` skills                 |
+| Node.js                                                    | 22.20+ for the Skills CLI                              |
 | npm / pnpm / yarn / bun                                    | Any package manager                                    |
 | Chrome                                                     | For testing and debugging                              |
 | Gemini API Key                                             | Optional, for AI-generated assets (`extension-assets`) |
@@ -311,15 +317,43 @@ Step-by-step migration from Manifest V2 to V3. Suggests adopting WXT or create-c
 
 ### Testing
 
-- Extensions cannot run in headless Chrome — always use `headless: false`
+- Load extensions in headed Chrome or new headless (`--headless=new`), not `chrome-headless-shell` ([Chrome docs](https://developer.chrome.com/docs/extensions/how-to/test/end-to-end-testing))
 - Each E2E test should get a fresh browser instance
 - Mock `chrome.*` APIs consistently with `jest-chrome` or manual mocks
 
 ### Publishing
 
-- First 150 characters of description appear in search results
+- The manifest `description` (store summary) is limited to 132 characters; say what the extension does first
 - Screenshots at 1280x800 showing features in action convert best
 - Single-purpose policy: one clear function per extension
+
+---
+
+## FAQ
+
+### How do I build a Chrome extension with Claude Code?
+
+Install the skills with `npx skills add quangpl/browser-extension-skills`, open your project and describe the extension, for example "Create a Chrome extension that highlights all links on a page". `extension-create` scaffolds a Manifest V3 project with WXT or CRXJS, then `extension-dev` implements and debugs the features.
+
+### Do these skills work with Codex, Cursor or GitHub Copilot?
+
+Yes. They are plain `SKILL.md` folders. Install for a specific agent with `npx skills add quangpl/browser-extension-skills -a <agent>`.
+
+### Can an AI agent migrate my extension from Manifest V2 to V3?
+
+`extension-migration` guides the agent through replacing background pages with a service worker, moving blocking `webRequest` rules to `declarativeNetRequest`, and updating CSP and removed APIs. Review and test the changes before you publish.
+
+### Why was my extension rejected by the Chrome Web Store?
+
+Common causes are excessive permissions, remotely hosted code, obfuscation, a missing privacy policy and more than one purpose. `extension-review` scans your source for these and reports the file locations and fixes. It lowers the risk but cannot guarantee approval: Google makes the decision.
+
+### How do I monetize a Chrome extension?
+
+`extension-payment` covers Stripe, Paddle, Lemon Squeezy, Polar, PayPal and other providers, with license keys, subscriptions, freemium and trials. `extension-backend` adds the server that verifies licenses and receives webhooks.
+
+### How is this different from Google's Chrome extension skill?
+
+Google's [Modern Web Guidance](https://developer.chrome.com/docs/extensions/ai/build-with-ai) includes a `chrome-extensions` skill with current API guidance and best practices. This repository splits the product lifecycle into 12 task skills, including payments, backend, store assets, testing, UI and rejection review. You can install both, and add [Chrome DevTools for agents](https://developer.chrome.com/docs/devtools/agents) so the agent can load and debug the extension in Chrome.
 
 ---
 
@@ -337,12 +371,16 @@ skills/
 │       ├── extension-templates.md
 │       └── chrome-samples-reference.md
 ├── extension-dev/
-├── extension-manifest/
 ├── extension-analyze/
-├── extension-test/
 ├── extension-assets/
+├── extension-backend/
+├── extension-manifest/
+├── extension-migration/
+├── extension-payment/
 ├── extension-publish/
-└── extension-migration/
+├── extension-review/
+├── extension-test/
+└── extension-ui/
 ```
 
 - **`SKILL.md`** — Always loaded when skill activates. Concise, actionable, < 150 lines.

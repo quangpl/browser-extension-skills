@@ -1,6 +1,6 @@
 ---
 name: extension-create
-description: "Auto-scaffold Chrome extensions with WXT or CRXJS. Ask user for name/features, scaffold, configure entrypoints. Use when: create extension, scaffold, new extension."
+description: "Create a Chrome extension: scaffold a Manifest V3 project with WXT or CRXJS (React, Vue, Svelte, TypeScript). Use when: new browser extension, scaffold, boilerplate, template."
 ---
 
 # Extension Create (WXT & CRXJS)

@@ -18,7 +18,7 @@ const EXT_PATH = path.resolve(__dirname, "../../dist");
 
 async function launchWithExtension(): Promise<Browser> {
   return puppeteer.launch({
-    headless: false, // REQUIRED — extensions blocked in headless
+    headless: false, // or new headless; 'shell' mode cannot load extensions
     args: [
       `--disable-extensions-except=${EXT_PATH}`,
       `--load-extension=${EXT_PATH}`,

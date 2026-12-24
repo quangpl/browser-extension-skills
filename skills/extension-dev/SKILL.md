@@ -1,6 +1,6 @@
 ---
 name: extension-dev
-description: "Detect Chrome extension framework/stack, find proper docs, implement features, and debug across service worker, content script, and popup contexts."
+description: "Chrome extension development: add chrome.* API features, debug service worker, content script, popup and side panel. WXT, CRXJS, vanilla. Use when: implement, debug, fix."
 ---
 
 # Extension Dev

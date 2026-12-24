@@ -1,6 +1,6 @@
 ---
 name: extension-review
-description: "Scan extension source code for Chrome Web Store rejection risks. Generates report with issues, root causes, and fixes. Use when: review, pre-submit, rejection, CWS compliance, store review."
+description: "Find Chrome Web Store rejection risks in extension code before you submit, with root causes and fixes. Use when: extension rejected, pre-submit review, policy violation."
 ---
 
 # Extension Review (Pre-Submission Scanner)

@@ -1,6 +1,6 @@
 ---
 name: extension-payment
-description: "Integrate payment gateways into Chrome extensions. Stripe, Paddle, Lemon Squeezy, Polar, PayPal, and more. Licensing, subscriptions, freemium. Use when: payment, monetize, subscribe, billing, premium."
+description: "Monetize a Chrome extension: Stripe, Paddle, Lemon Squeezy, Polar, PayPal, subscriptions, license keys, freemium. Use when: payment, monetize, paywall, billing, premium."
 ---
 
 # Extension Payment Integration

@@ -21,6 +21,7 @@ skills/
 
 - **Max 150 lines** — concise, actionable, straight to the point
 - **YAML frontmatter** with `name` (must match folder name) and `description` (< 200 chars)
+- **Searchable description** — agents and skill directories pick skills by it: start with the task in the words developers type ("Chrome extension", "Manifest V3", "Chrome Web Store"), then `Use when:` triggers
 - **Imperative form** — "Scan the codebase" not "You should scan the codebase"
 - **Token-efficient** — sacrifice grammar for brevity where appropriate
 - **No duplicate content** between SKILL.md and references

@@ -1,6 +1,6 @@
 ---
 name: extension-publish
-description: Prepare, submit, and optimize Chrome Web Store listings. Covers workflow, checklist, rejection reasons, listing optimization, and CI/CD automation.
+description: "Publish a Chrome extension to the Chrome Web Store: submission checklist, listing SEO, rejection reasons, CI/CD automation. Use when: publish, submit, release, store listing."
 ---
 
 # extension-publishing

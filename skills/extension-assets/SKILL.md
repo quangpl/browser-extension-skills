@@ -1,6 +1,6 @@
 ---
 name: extension-assets
-description: "Generate and manage all Chrome extension assets: icons (16–128px), CWS listing images, promotional tiles, and public/ folder setup. Supports ImageMagick, Gemini API, and manual prompt templates."
+description: "Make Chrome extension icons (16-128px), Chrome Web Store screenshots and promo tiles with ImageMagick or Gemini. Use when: extension icon, store listing images, promo tile."
 ---
 
 # Extension Assets (Icon & Image Generator)

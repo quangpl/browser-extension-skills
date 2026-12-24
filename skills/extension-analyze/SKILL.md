@@ -1,6 +1,6 @@
 ---
 name: extension-analyze
-description: "Audit Chrome extensions for security issues, best practice violations, performance problems, and CWS compliance. Scans manifest, code, CSP, message handlers, storage, and dependencies."
+description: "Security audit for Chrome extensions (MV3): permissions, CSP, message handlers, XSS, storage, dependencies, performance, Web Store compliance. Use when: audit, security, code quality."
 ---
 
 # Extension Analyze (Security & Compliance Auditor)

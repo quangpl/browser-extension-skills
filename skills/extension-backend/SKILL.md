@@ -1,6 +1,6 @@
 ---
 name: extension-backend
-description: "Build backend APIs for Chrome extensions. NestJS + MongoDB (Mongoose) recommended stack. Auth, webhooks, license verification, CORS. Use when: backend, API, server, database, license, webhook."
+description: "Build a Chrome extension backend with NestJS + MongoDB: Google OAuth, license verification, payment webhooks, CORS. Use when: backend, API, auth, database, license, webhook."
 ---
 
 # Extension Backend

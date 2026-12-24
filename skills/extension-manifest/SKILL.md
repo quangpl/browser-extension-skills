@@ -1,6 +1,6 @@
 ---
 name: extension-manifest
-description: "Generate and validate manifest.json with optimal permissions for Chrome MV3 extensions. Analyzes code to determine minimum permissions. Use when: manifest, permissions, manifest.json."
+description: "Generate and validate a Chrome extension manifest.json (Manifest V3) with minimum permissions and fewer install warnings. Use when: manifest, permissions, host_permissions."
 ---
 
 # Extension Manifest & Permissions Generator

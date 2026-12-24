@@ -1,6 +1,6 @@
 ---
 name: extension-ui
-description: "Build polished Chrome extension UIs (popup/sidepanel/options). Analyze existing UI, suggest improvements, set up design systems, enforce a11y and UX best practices."
+description: "Design Chrome extension popup, side panel and options page UI: shadcn/ui, Tailwind, dark mode, accessibility, UX. Use when: extension UI, popup design, sidepanel."
 ---
 
 # Extension UI

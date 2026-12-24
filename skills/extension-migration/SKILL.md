@@ -1,6 +1,6 @@
 ---
 name: extension-migration
-description: "Migrate Chrome extensions from MV2 to MV3. Service workers, declarativeNetRequest, API replacements. Use when: migrate, mv2, mv3, manifest v2."
+description: "Migrate a Chrome extension from Manifest V2 to V3: service worker, declarativeNetRequest, CSP, replaced APIs. Use when: MV2 to MV3, migrate, upgrade a legacy extension."
 ---
 
 # Extension Migration (MV2 → MV3)

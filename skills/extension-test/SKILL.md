@@ -1,6 +1,6 @@
 ---
 name: extension-test
-description: Set up and run unit, integration, and E2E tests for Chrome extensions. Covers Jest mocks for chrome.* APIs and Puppeteer E2E with real Chrome.
+description: "Test Chrome extensions: Jest unit and integration tests with chrome.* API mocks, Puppeteer E2E in real Chrome. Use when: test extension, e2e, mock chrome API."
 ---
 
 # Extension Testing
@@ -16,7 +16,7 @@ Integration Tests (Jest)   → Test service interactions, message passing
 E2E Tests (Puppeteer)      → Test in real Chrome with extension loaded
 ```
 
-**Critical constraint**: Extensions CANNOT run in headless mode. E2E requires `headless: false` or Chrome's `--headless=new` (Chrome 112+).
+**Critical constraint**: E2E needs headed Chrome (`headless: false`) or new headless (`--headless=new`, Chrome 112+). `chrome-headless-shell` cannot load extensions.
 
 ---
 
@@ -70,7 +70,7 @@ import puppeteer from "puppeteer";
 import path from "path";
 
 const browser = await puppeteer.launch({
-  headless: false, // extensions require non-headless
+  headless: false, // or new headless; never 'shell'
   args: [
     `--disable-extensions-except=${path.resolve("dist")}`,
     `--load-extension=${path.resolve("dist")}`,

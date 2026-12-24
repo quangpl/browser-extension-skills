@@ -1,0 +1,19 @@
+{
+  "name": "browser-extension-skills",
+  "description": "Chrome extension development skills for AI coding agents: create, debug, test, audit, monetize and publish Manifest V3 extensions.",
+  "author": {
+    "name": "quangpl",
+    "url": "https://github.com/quangpl"
+  },
+  "homepage": "https://github.com/quangpl/browser-extension-skills",
+  "repository": "https://github.com/quangpl/browser-extension-skills",
+  "license": "MIT",
+  "keywords": [
+    "chrome-extension",
+    "browser-extension",
+    "manifest-v3",
+    "chrome-web-store",
+    "wxt",
+    "crxjs"
+  ]
+}
