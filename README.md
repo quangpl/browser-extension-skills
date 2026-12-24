@@ -1,15 +1,13 @@
 <div align="center">
 
-<a href="https://extensionbooster.net/">
-  <img src="https://extensionbooster.net/logo.webp" alt="Extension Booster" width="120" />
-</a>
-
 # Browser Extension Skills
 
 ### AI-Powered Chrome Extension Development Toolkit
 
 Production-grade skills for building, testing, analyzing, and publishing<br/>
 Chrome & browser extensions with AI coding agents.
+
+Created by [quangpl](https://github.com/quangpl)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-f97316.svg?style=flat-square)](https://developer.chrome.com/docs/extensions/develop/migrate)
@@ -34,7 +32,7 @@ The all-in-one platform for Chrome extension developers. Provides analytics, A/B
 
 [![Visit Extension Booster](https://img.shields.io/badge/Visit-extensionbooster.net-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white)](https://extensionbooster.net/)
 
-> Interested in becoming a sponsor? [Reach out via Extension Booster](https://extensionbooster.net/).
+> Interested in becoming a sponsor? [Open an issue](https://github.com/quangpl/browser-extension-skills/issues) to reach the author.
 
 ---
 
@@ -69,13 +67,6 @@ They turn your AI coding agent into an extension development expert that can:
 - **Create** all required icons and store listing assets
 - **Publish** to Chrome Web Store with CI/CD automation
 - **Migrate** existing extensions from Manifest V2 to V3
-
----
-
-## Upgrade to Premium
-
-Get the Premium version of this AI Kit with advanced templates, priority support, and exclusive skills at:
-**[https://app.extensionbooster.net/dashboard/services/extension-ai-kit](https://app.extensionbooster.net/dashboard/services/extension-ai-kit)**
 
 ---
 
@@ -387,6 +378,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 **[extensionbooster.net](https://extensionbooster.net/)** — Supercharge your extension development workflow.
 
-<sub>Made with care for the Chrome extension developer community.</sub>
+<sub>Made with care by <a href="https://github.com/quangpl">quangpl</a> for the Chrome extension developer community.</sub>
 
 </div>
